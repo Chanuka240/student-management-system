@@ -240,7 +240,7 @@ export default function CourseManager() {
             >
               Courses
             </Link>
-
+<a href="/admin/enrollments">Enrollments</a>
             <form action="/api/auth/logout" method="POST">
               <button
                 type="submit"

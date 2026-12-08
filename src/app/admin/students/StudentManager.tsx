@@ -236,6 +236,7 @@ export default function StudentManager() {
             </a>
 
             <a href="/admin/courses">Courses</a>
+            <a href="/admin/enrollments">Enrollments</a>
             <form action="/api/auth/logout" method="POST">
               <button
                 type="submit"
