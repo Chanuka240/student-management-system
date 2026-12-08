@@ -55,8 +55,7 @@ async function Dashboard() {
             <nav>
   <a href="#overview">Overview</a>
   <a href="/admin/students">Students</a>
-  <a href="#courses">Courses</a>
-
+  <a href="/admin/courses">Courses</a>
   <form action="/api/auth/logout" method="POST">
     <button
       type="submit"
