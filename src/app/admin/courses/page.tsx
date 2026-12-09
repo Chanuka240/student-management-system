@@ -15,7 +15,7 @@ export default function CoursesPage() {
 async function ProtectedCourses() {
   const user = await getCurrentUser();
 
-  if (!user) redirect("/");
+if (!user) redirect("/session/renew?next=/admin/courses");
   if (user.role !== "ADMIN") redirect("/student");
 
   return <CourseManager />;

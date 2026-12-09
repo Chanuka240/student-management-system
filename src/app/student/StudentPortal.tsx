@@ -3,6 +3,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import styles from "../admin/dashboard.module.css";
+import { authFetch } from "@/lib/auth-fetch";
 
 type Profile = {
   id: string;
@@ -69,7 +70,7 @@ export default function StudentPortal() {
 
     async function loadProfile() {
       try {
-        const response = await fetch("/api/student/profile", {
+        const response = await authFetch("/api/student/profile", {
           cache: "no-store",
           signal: controller.signal,
         });
@@ -126,7 +127,7 @@ export default function StudentPortal() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/student/profile", {
+      const response = await authFetch("/api/student/profile", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

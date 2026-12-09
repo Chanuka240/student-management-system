@@ -4,6 +4,7 @@
 import { useState, useEffect, type FormEvent } from "react";
 import Link from "next/link";
 import styles from "../dashboard.module.css";
+import { authFetch } from "@/lib/auth-fetch";
 
 type Course = {
   id: string;
@@ -76,7 +77,7 @@ export default function CourseManager() {
           page: String(page),
         });
 
-        const response = await fetch(
+        const response = await authFetch(
           `/api/courses?${params}`,
           {
             cache: "no-store",
@@ -148,7 +149,7 @@ export default function CourseManager() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/courses", {
+      const response = await authFetch("/api/courses", {
         method: form.id ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -195,7 +196,7 @@ export default function CourseManager() {
     setMessage("");
 
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `/api/courses?id=${encodeURIComponent(course.id)}`,
         { method: "DELETE" }
       );

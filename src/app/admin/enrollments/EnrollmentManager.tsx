@@ -4,6 +4,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import styles from "../dashboard.module.css";
+import { authFetch } from "@/lib/auth-fetch";
 
 type Student = {
   id: string;
@@ -63,7 +64,7 @@ export default function EnrollmentManager() {
       setLoading(true);
 
       try {
-        const response = await fetch("/api/enrollments", {
+        const response = await authFetch("/api/enrollments", {
           cache: "no-store",
           signal: controller.signal,
         });
@@ -111,7 +112,7 @@ export default function EnrollmentManager() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/enrollments", {
+      const response = await authFetch("/api/enrollments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ studentId, courseId }),
@@ -149,7 +150,7 @@ export default function EnrollmentManager() {
     setMessage("");
 
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `/api/enrollments?id=${encodeURIComponent(id)}`,
         { method: "DELETE" }
       );

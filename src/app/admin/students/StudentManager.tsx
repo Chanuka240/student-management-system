@@ -3,7 +3,7 @@
 
 import { useState, useEffect, type FormEvent } from "react";
 import styles from "../dashboard.module.css";
-
+import { authFetch } from "@/lib/auth-fetch";
 type Student = {
   id: string;
   name: string;
@@ -69,7 +69,7 @@ export default function StudentManager() {
           page: String(page),
         });
 
-        const response = await fetch(
+        const response = await authFetch(
           `/api/students?${params}`,
           {
             cache: "no-store",
@@ -143,7 +143,7 @@ export default function StudentManager() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/students", {
+      const response = await authFetch("/api/students", {
         method: form.id ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -190,7 +190,7 @@ export default function StudentManager() {
     setSaving(true);
 
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `/api/students?id=${encodeURIComponent(student.id)}`,
         { method: "DELETE" }
       );
