@@ -15,7 +15,7 @@ export default function EnrollmentPage() {
 async function ProtectedEnrollments() {
   const user = await getCurrentUser();
 
-  if (!user) redirect("/");
+  if (!user) redirect("/session/renew?next=/admin/enrollments");
   if (user.role !== "ADMIN") redirect("/student");
 
   return <EnrollmentManager />;

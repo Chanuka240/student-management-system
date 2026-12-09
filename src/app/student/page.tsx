@@ -15,7 +15,7 @@ export default function StudentPage() {
 async function ProtectedPortal() {
   const user = await getCurrentUser();
 
-  if (!user) redirect("/");
+if (!user) redirect("/session/renew?next=/student");
   if (user.role !== "STUDENT") redirect("/admin");
 
   return <StudentPortal />;

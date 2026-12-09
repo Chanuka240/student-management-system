@@ -16,7 +16,7 @@ export default function AdminPage() {
 async function Dashboard() {
   const user = await getCurrentUser();
 
-  if (!user) redirect("/");
+  if (!user) redirect("/session/renew?next=/admin");
   if (user.role !== "ADMIN") redirect("/student");
 
   const [students, courses, enrollments, courseList, studentList] =
